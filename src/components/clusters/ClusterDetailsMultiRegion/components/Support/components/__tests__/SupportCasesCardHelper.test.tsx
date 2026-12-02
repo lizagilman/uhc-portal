@@ -1,9 +1,6 @@
-import React from 'react';
-import dayjs from 'dayjs';
-
 import { isRestrictedEnv } from '~/restrictedEnv';
 
-import { getSupportCaseURL, supportCaseRow } from '../SupportCasesCardHelper';
+import { getSupportCaseURL, getViewSupportCasesURL } from '../SupportCasesCardHelper';
 
 jest.mock('~/restrictedEnv', () => ({
   isRestrictedEnv: jest.fn(),
@@ -39,79 +36,31 @@ describe('getSupportCaseURL', () => {
   });
 });
 
-describe('supportCaseRow', () => {
-  it('returns correct row object for a support case', () => {
-    const supportCase = {
-      caseID: '123456',
-      summary: 'Test summary',
-      ownerID: 'owner123',
-      lastModifiedDate: '2023-03-28T12:00:00Z',
-      lastModifiedBy: 'User123',
-      severity: 'High',
-      status: 'Open',
-    };
-    const expectedRow = {
-      cells: [
-        <a
-          href="https://access.redhat.com/support/cases/#/case/123456"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          123456
-        </a>,
-        'Test summary',
-        'owner123',
-        <>
-          User123
-          <br />
-          {dayjs.utc('2023-03-28T12:00:00Z').format('D MMM YYYY')}
-        </>,
-        'High',
-        'Open',
-      ],
-      caseID: '123456',
-    };
-    expect(supportCaseRow(supportCase)).toEqual(expectedRow);
+describe('getViewSupportCasesURL', () => {
+  it('returns a URL with the ROSA product filter for ROSA clusters', () => {
+    const url = getViewSupportCasesURL('ROSA');
+    expect(url).toContain('access.redhat.com/support/cases/#/case/list');
+    expect(url).toContain('Red%20Hat%20OpenShift%20Service%20on%20AWS');
+    expect(url).toContain('searchType=basic');
   });
 
-  it('formats last modified by and date correctly when last modified date is provided', () => {
-    const supportCase = {
-      caseID: '789',
-      summary: 'Another test summary',
-      ownerID: 'owner789',
-      lastModifiedDate: '2022-01-15T08:30:00Z',
-      lastModifiedBy: 'User789',
-      severity: 'Medium',
-      status: 'Closed',
-    };
-    const expectedLastModifiedByAndDate = (
-      <>
-        User789
-        <br />
-        {dayjs.utc('2022-01-15T08:30:00Z').format('D MMM YYYY')}
-      </>
-    );
-    const row = supportCaseRow(supportCase);
-    expect(row.cells[3]).toEqual(expectedLastModifiedByAndDate);
+  it('returns a URL with the ROSA product filter for ROSA HyperShift clusters', () => {
+    const url = getViewSupportCasesURL('ROSA-HyperShift');
+    expect(url).toContain('Red%20Hat%20OpenShift%20Service%20on%20AWS');
   });
 
-  it('formats last modified by and date correctly when last modified date is not provided', () => {
-    const supportCase = {
-      caseID: '555',
-      summary: 'No last modified date',
-      ownerID: 'owner555',
-      lastModifiedBy: 'User555',
-      severity: 'Low',
-      status: 'Open',
-    };
-    const expectedLastModifiedByAndDate = (
-      <>
-        User555
-        <br />
-        {dayjs.utc(undefined).format('D MMM YYYY')}
-      </>
-    );
-    const row = supportCaseRow(supportCase);
-    expect(row.cells[3]).toEqual(expectedLastModifiedByAndDate);
+  it('returns a URL with the OSD product filter for OSD clusters', () => {
+    const url = getViewSupportCasesURL('OSD');
+    expect(url).toContain('OpenShift%20Dedicated');
+  });
+
+  it('returns the base list URL without a product filter for unknown product types', () => {
+    const url = getViewSupportCasesURL('whatever');
+    expect(url).toBe('https://access.redhat.com/support/cases/#/case/list?searchType=basic');
+  });
+
+  it('returns the base list URL without a product filter when product is undefined', () => {
+    const url = getViewSupportCasesURL(undefined);
+    expect(url).toBe('https://access.redhat.com/support/cases/#/case/list?searchType=basic');
   });
 });

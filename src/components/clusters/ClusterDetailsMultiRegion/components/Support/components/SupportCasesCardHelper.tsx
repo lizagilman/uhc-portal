@@ -1,14 +1,10 @@
-import React from 'react';
-import dayjs from 'dayjs';
-
 import supportLinks from '~/common/supportLinks.mjs';
 import { isRestrictedEnv, SUPPORT_CASE_URL } from '~/restrictedEnv';
-
-import { SupportCase } from './model/SupportCase';
 
 const productMap: { [index: string]: string } = {
   OSD: 'OpenShift Dedicated',
   ROSA: 'Red Hat OpenShift Service on AWS',
+  'ROSA-HyperShift': 'Red Hat OpenShift Service on AWS',
   ARO: 'OpenShift Managed (Azure)',
   OCP: 'OpenShift Container Platform',
 };
@@ -25,37 +21,13 @@ const getSupportCaseURL = (product?: string, version?: string, clusterUUID?: str
   )}&version=${product !== 'OCP' ? encodeURIComponent(productName) : version}`;
 };
 
-const supportCaseRow = (supportCase: SupportCase) => {
-  const caseID = (
-    <a
-      href={`${supportLinks.SUPPORT_CASE_VIEW}/${supportCase.caseID}`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {supportCase.caseID}
-    </a>
-  );
-
-  const lastModifiedDate = dayjs.utc(supportCase.lastModifiedDate).format('D MMM YYYY');
-
-  const lastModifiedBy = (
-    <>
-      {supportCase.lastModifiedBy}
-      <br />
-      {lastModifiedDate}
-    </>
-  );
-  return {
-    cells: [
-      caseID,
-      supportCase.summary,
-      supportCase.ownerID,
-      lastModifiedBy,
-      supportCase.severity,
-      supportCase.status,
-    ],
-    caseID: supportCase.caseID,
-  };
+const getViewSupportCasesURL = (product?: string): string => {
+  const productName = product ? productMap[product] : undefined;
+  if (!productName) {
+    return `${supportLinks.SUPPORT_CASE_LIST}?searchType=basic`;
+  }
+  const query = `( ( productName: "${productName}" ) ) orderBy lastModifiedDate desc`;
+  return `${supportLinks.SUPPORT_CASE_LIST}?query=${encodeURIComponent(query)}&searchType=basic`;
 };
 
-export { getSupportCaseURL, supportCaseRow };
+export { getSupportCaseURL, getViewSupportCasesURL };
