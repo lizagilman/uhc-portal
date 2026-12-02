@@ -37,6 +37,10 @@ describe('getSupportCaseURL', () => {
 });
 
 describe('getViewSupportCasesURL', () => {
+  beforeEach(() => {
+    isRestrictedEnvMock.mockReturnValue(false);
+  });
+
   it('returns a URL with the ROSA product filter for ROSA clusters', () => {
     const url = getViewSupportCasesURL('ROSA');
     expect(url).toContain('access.redhat.com/support/cases/#/case/list');
@@ -54,6 +58,16 @@ describe('getViewSupportCasesURL', () => {
     expect(url).toContain('OpenShift%20Dedicated');
   });
 
+  it('returns a URL with the ARO product filter for ARO clusters', () => {
+    const url = getViewSupportCasesURL('ARO');
+    expect(url).toContain('OpenShift%20Managed%20(Azure)');
+  });
+
+  it('returns a URL with the OCP product filter for OCP clusters', () => {
+    const url = getViewSupportCasesURL('OCP');
+    expect(url).toContain('OpenShift%20Container%20Platform');
+  });
+
   it('returns the base list URL without a product filter for unknown product types', () => {
     const url = getViewSupportCasesURL('whatever');
     expect(url).toBe('https://access.redhat.com/support/cases/#/case/list?searchType=basic');
@@ -62,5 +76,10 @@ describe('getViewSupportCasesURL', () => {
   it('returns the base list URL without a product filter when product is undefined', () => {
     const url = getViewSupportCasesURL(undefined);
     expect(url).toBe('https://access.redhat.com/support/cases/#/case/list?searchType=basic');
+  });
+
+  it('returns SUPPORT_CASE_URL in restricted environment', () => {
+    isRestrictedEnvMock.mockReturnValue(true);
+    expect(getViewSupportCasesURL('ROSA')).toBe('SUPPORT_CASE_URL_VALUE');
   });
 });

@@ -61,7 +61,9 @@ const Support = ({
       </Card>
       {cluster.subscription?.id &&
       cluster.subscription?.plan?.type !== normalizedProducts.RHOIC &&
-      cluster.subscription?.plan?.type !== normalizedProducts.ROVS ? (
+      cluster.subscription?.plan?.type !== normalizedProducts.ROVS &&
+      cluster.subscription?.plan?.type !== normalizedProducts.OSDTrial &&
+      !isDisabled ? (
         <Card className="ocm-c-support-support-cases__card">
           <CardTitle className="ocm-c-support-support-cases__card--header">Support cases</CardTitle>
           <CardBody className="ocm-c-support-support-cases__card--body">

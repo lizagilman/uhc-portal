@@ -22,6 +22,9 @@ const getSupportCaseURL = (product?: string, version?: string, clusterUUID?: str
 };
 
 const getViewSupportCasesURL = (product?: string): string => {
+  if (isRestrictedEnv()) {
+    return SUPPORT_CASE_URL;
+  }
   const productName = product ? productMap[product] : undefined;
   if (!productName) {
     return `${supportLinks.SUPPORT_CASE_LIST}?searchType=basic`;

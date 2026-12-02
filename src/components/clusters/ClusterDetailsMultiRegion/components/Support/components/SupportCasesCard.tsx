@@ -24,24 +24,28 @@ const SupportCasesCard = ({ isDisabled = false, cluster }: SupportCasesCardProps
 
   return (
     <>
-      <a
+      <Button
+        component="a"
         className="pf-v6-u-mr-sm"
         href={getSupportCaseURL(product, cluster?.openshift_version, cluster?.external_id)}
         target="_blank"
         rel="noopener noreferrer"
+        variant="secondary"
         data-testid="support-case-btn"
       >
-        <Button variant="secondary">Open support case</Button>
-      </a>
+        Open support case
+      </Button>
       {!isRestricted && (
-        <a
+        <Button
+          component="a"
           href={getViewSupportCasesURL(product)}
           target="_blank"
           rel="noopener noreferrer"
+          variant="secondary"
           data-testid="view-support-cases-btn"
         >
-          <Button variant="secondary">View support cases</Button>
-        </a>
+          View support cases
+        </Button>
       )}
     </>
   );
