@@ -13,7 +13,7 @@ import {
 
 import { useFormState } from '~/components/clusters/wizards/hooks';
 
-import docLinks from '../../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../../common/useDocLinks';
 import { checkIdentityProviderName, composeValidators } from '../../../../../../common/validators';
 import ErrorBox from '../../../../../common/ErrorBox';
 import ExternalLink from '../../../../../common/ExternalLink';
@@ -59,6 +59,7 @@ const IDPForm = ({
   postIDPFormError,
   isPostIDPFormPending,
 }) => {
+  const docLinks = useDocLinks();
   const [IDPName, setIDPName] = React.useState('');
   const [isExpanded, setIsExpanded] = React.useState(false);
 

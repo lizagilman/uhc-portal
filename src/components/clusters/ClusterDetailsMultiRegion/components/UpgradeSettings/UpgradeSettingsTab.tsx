@@ -18,7 +18,7 @@ import {
   StackItem,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { knownProducts } from '~/common/subscriptionTypes';
 import getClusterVersion from '~/components/clusters/common/getClusterVersion';
 import { getToVersionFromHelper } from '~/components/clusters/common/Upgrades/UpgradeAcknowledge/UpgradeAcknowledgeHelpers';
@@ -74,6 +74,7 @@ interface UpgradeSettingsTabProps {
 }
 
 const UpgradeSettingsTab = ({ cluster }: UpgradeSettingsTabProps) => {
+  const docLinks = useDocLinks();
   const dispatch = useDispatch();
 
   const region = cluster?.subscription?.rh_region_id;

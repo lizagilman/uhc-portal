@@ -11,7 +11,7 @@ import {
   SplitItem,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { validateAWSKMSKeyARN } from '~/common/validators';
 import { constants } from '~/components/clusters/common/CreateOSDFormConstants';
 import { TextInputField } from '~/components/clusters/wizards/form';
@@ -25,6 +25,7 @@ import { FIPS_FOR_HYPERSHIFT } from '~/queries/featureGates/featureConstants';
 import { useFeatureGate } from '~/queries/featureGates/useFetchFeatureGate';
 
 export function HCPEtcdEncryptionSection() {
+  const docLinks = useDocLinks();
   const {
     values: {
       [FieldId.EtcdEncryption]: etcdEncryption,

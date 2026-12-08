@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 
 import { Content, Form, FormSection, Grid, GridItem, Switch } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { clusterAutoScalingValidators, validateListOfBalancingLabels } from '~/common/validators';
 import { getDefaultClusterAutoScaling } from '~/components/clusters/common/clusterAutoScalingValues';
 import {
@@ -141,6 +141,7 @@ export const ClusterAutoscalerModal = ({
   isUpdateAutoscalerFormError,
   updateAutoscalerFormError,
 }: ClusterAutoscalerDialogProps) => {
+  const docLinks = useDocLinks();
   const {
     mutate: mutateDisableClusterAutoscaler,
     isPending: isDisableClusterAutoscalerPending,

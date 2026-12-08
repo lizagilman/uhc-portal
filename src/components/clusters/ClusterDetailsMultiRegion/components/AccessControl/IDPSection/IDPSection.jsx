@@ -30,7 +30,7 @@ import { useFetchIDPsWithHTPUsers } from '~/queries/ClusterDetailsQueries/Access
 import { ENHANCED_HTPASSWRD } from '~/queries/featureGates/featureConstants';
 import { useFeatureGate } from '~/queries/featureGates/useFetchFeatureGate';
 
-import docLinks from '../../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../../common/useDocLinks';
 import ClipboardCopyLinkButton from '../../../../../common/ClipboardCopyLinkButton';
 import { modalActions } from '../../../../../common/Modal/ModalActions';
 import {
@@ -45,6 +45,7 @@ import {
 } from '../../IdentityProvidersPage/IdentityProvidersHelper';
 
 const IDPSection = (props) => {
+  const docLinks = useDocLinks();
   const {
     clusterID,
     clusterUrls,

@@ -15,7 +15,7 @@ import {
   Title,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { hasExternalAuthenticationCapability } from '~/common/externalAuthHelper';
 import { SupportedFeature } from '~/common/featureCompatibility';
 import { noQuotaTooltip } from '~/common/helpers';
@@ -77,6 +77,7 @@ import { MultiRegionCloudRegionSelectField } from '../../../common/ClusterSettin
 import { EnableExternalAuthentication } from './EnableExternalAuthentication';
 
 function Details() {
+  const docLinks = useDocLinks();
   const {
     values: {
       [FieldId.Hypershift]: hypershiftValue,

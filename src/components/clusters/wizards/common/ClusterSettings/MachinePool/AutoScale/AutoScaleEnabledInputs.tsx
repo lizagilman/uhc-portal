@@ -4,7 +4,7 @@ import isEqual from 'lodash/isEqual';
 
 import { Flex, FormGroup } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { normalizedProducts } from '~/common/subscriptionTypes';
 import { required, validateNumericInput } from '~/common/validators';
 import {
@@ -26,6 +26,7 @@ import { usePreviousProps } from '~/hooks/usePreviousProps';
 import { NodesInput } from './NodesInput';
 
 export const AutoScaleEnabledInputs = () => {
+  const docLinks = useDocLinks();
   const {
     setFieldValue,
     setFieldTouched,

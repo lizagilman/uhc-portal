@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 
 import { Alert, Content, ContentVariants, GridItem } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { constructSelectedSubnets } from '~/common/helpers';
 import validators, { required } from '~/common/validators';
 import { useFormState } from '~/components/clusters/wizards/hooks';
@@ -37,6 +37,7 @@ function CIDRFields({
   isHypershiftSelected,
   formValues,
 }) {
+  const docLinks = useDocLinks();
   const { getFieldProps, getFieldMeta, setFieldValue, validateForm } = useFormState();
 
   const isFieldDisabled = isDefaultValuesChecked || disabled;

@@ -29,7 +29,7 @@ import { MULTIREGION_PREVIEW_ENABLED } from '~/queries/featureGates/featureConst
 import { useFeatureGate } from '~/queries/featureGates/useFetchFeatureGate';
 import { useIsNoConsoleRole } from '~/queries/RosaWizardQueries/useIsNoConsoleRole';
 
-import docLinks from '../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../common/useDocLinks';
 import { required } from '../../../../../common/validators';
 import ErrorBox from '../../../../common/ErrorBox';
 import ExternalLink from '../../../../common/ExternalLink';
@@ -48,6 +48,7 @@ const roleModes = {
 };
 
 const ClusterRolesScreen = () => {
+  const docLinks = useDocLinks();
   const {
     setFieldValue,
     getFieldProps,

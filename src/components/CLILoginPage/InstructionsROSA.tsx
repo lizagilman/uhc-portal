@@ -19,7 +19,7 @@ limitations under the License.
 
 import React from 'react';
 
-import docLinks from '../../common/docLinks.mjs';
+import { useDocLinks } from '../../common/useDocLinks';
 import { tools } from '../../common/installLinks.mjs';
 import ExternalLink from '../common/ExternalLink';
 
@@ -30,17 +30,20 @@ type Props = Omit<
   'commandName' | 'commandTool' | 'leadingInfo' | 'docsLink'
 >;
 
-const InstructionsROSA = (props: Props) => (
-  <Tokens
-    {...props}
-    commandName="rosa"
-    commandTool={tools.ROSA}
-    docsLink={
-      <ExternalLink href={docLinks.ROSA_CLI_DOCS} noIcon>
-        read more about setting up the rosa CLI
-      </ExternalLink>
-    }
-  />
-);
+const InstructionsROSA = (props: Props) => {
+  const docLinks = useDocLinks();
+  return (
+    <Tokens
+      {...props}
+      commandName="rosa"
+      commandTool={tools.ROSA}
+      docsLink={
+        <ExternalLink href={docLinks.ROSA_CLI_DOCS} noIcon>
+          read more about setting up the rosa CLI
+        </ExternalLink>
+      }
+    />
+  );
+};
 
 export default InstructionsROSA;

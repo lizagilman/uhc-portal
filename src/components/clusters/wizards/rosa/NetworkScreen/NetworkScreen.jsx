@@ -31,10 +31,11 @@ import { RadioButtons, ReduxCheckbox } from '~/components/common/ReduxFormCompon
 import useAnalytics from '~/hooks/useAnalytics';
 import { isRestrictedEnv } from '~/restrictedEnv';
 
-import docLinks from '../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../common/useDocLinks';
 import supportLinks from '../../../../../common/supportLinks.mjs';
 
 function NetworkScreen(props) {
+  const docLinks = useDocLinks();
   const {
     showClusterPrivacy,
     showVPCCheckbox,

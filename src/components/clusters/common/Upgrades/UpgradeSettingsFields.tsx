@@ -14,7 +14,7 @@ import {
   Title,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import supportLinks from '~/common/supportLinks.mjs';
 import PodDistruptionBudgetGraceSelect from '~/components/clusters/common/Upgrades/PodDistruptionBudgetGraceSelect';
 import UpgradeScheduleSelection from '~/components/clusters/common/Upgrades/UpgradeScheduleSelection';
@@ -50,6 +50,7 @@ function UpgradeSettingsFields({
   initialScheduleValue,
   scheduledManualUpgrade,
 }: UpgradeSettingsFieldsProps) {
+  const docLinks = useDocLinks();
   const {
     setFieldValue, // Set value of form field directly
     setFieldTouched, // Set whether field has been touched directly

@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 
 import { Button, FormGroup, GridItem } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { normalizedProducts } from '~/common/subscriptionTypes';
 import { getDefaultClusterAutoScaling } from '~/components/clusters/common/clusterAutoScalingValues';
 import { constants } from '~/components/clusters/common/CreateOSDFormConstants';
@@ -20,6 +20,7 @@ import { AutoScaleEnabledInputs } from './AutoScaleEnabledInputs';
 import ClusterAutoScaleSettingsDialog from './ClusterAutoScaleSettingsDialog';
 
 export const AutoScale = () => {
+  const docLinks = useDocLinks();
   const {
     values: {
       [RosaFieldId.Hypershift]: isHypershift,

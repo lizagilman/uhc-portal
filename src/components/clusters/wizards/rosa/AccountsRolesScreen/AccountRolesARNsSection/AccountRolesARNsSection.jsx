@@ -17,7 +17,7 @@ import {
 } from '@patternfly/react-core';
 
 import { trackEvents } from '~/common/analytics';
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { formatMinorVersion, isSupportedMinorVersion } from '~/common/helpers';
 import { Link } from '~/common/routing';
 import { useFormState } from '~/components/clusters/wizards/hooks';
@@ -109,6 +109,7 @@ function AccountRolesARNsSection({
   onAccountChanged,
   onOCMRoleRefresh,
 }) {
+  const docLinks = useDocLinks();
   const { setFieldValue, getFieldProps, getFieldMeta, setFieldTouched, validateForm } =
     useFormState();
   const track = useAnalytics();

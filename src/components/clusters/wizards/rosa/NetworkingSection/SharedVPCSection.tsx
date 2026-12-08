@@ -3,7 +3,7 @@ import { Field } from 'formik';
 
 import { Alert, Content, Title } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { SupportedFeature } from '~/common/featureCompatibility';
 import { getIncompatibleVersionReason } from '~/common/versionCompatibility';
 import { useFormState } from '~/components/clusters/wizards/hooks';
@@ -27,6 +27,7 @@ const SharedVPCSection = ({
   openshiftVersion,
   isHypershiftSelected,
 }: SharedVPCSectionProps) => {
+  const docLinks = useDocLinks();
   const { getFieldProps, getFieldMeta } = useFormState();
   const incompatibleReason = getIncompatibleVersionReason(
     SupportedFeature.AWS_SHARED_VPC,

@@ -8,7 +8,7 @@ import { FormGroupHelperText } from '~/components/common/FormGroupHelperText';
 import Modal from '~/components/common/Modal/Modal';
 import { refetchUsers } from '~/queries/ClusterDetailsQueries/AccessControlTab/UserQueries/useFetchUsers';
 
-import docLinks from '../../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../../common/useDocLinks';
 import { checkUserID } from '../../../../../../common/validators';
 import ErrorBox from '../../../../../common/ErrorBox';
 import ExternalLink from '../../../../../common/ExternalLink';
@@ -26,6 +26,7 @@ const AddUserDialog = ({
   isROSA,
   isHypershift,
 }) => {
+  const docLinks = useDocLinks();
   const dispatch = useDispatch();
 
   const [selectedGroup, setSelectedGroup] = React.useState('dedicated-admins');

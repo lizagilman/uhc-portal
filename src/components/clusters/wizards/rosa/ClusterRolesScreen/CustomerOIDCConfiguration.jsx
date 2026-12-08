@@ -28,7 +28,7 @@ import {
   useFetchGetUserOidcConfigurations,
 } from '~/queries/RosaWizardQueries/useFetchGetUserOidcConfigurations';
 
-import docLinks from '../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../common/useDocLinks';
 import validators, {
   MAX_CUSTOM_OPERATOR_ROLES_PREFIX_LENGTH,
 } from '../../../../../common/validators';
@@ -79,6 +79,7 @@ function CustomerOIDCConfiguration({
   input: { onChange },
   meta: { error, touched },
 }) {
+  const docLinks = useDocLinks();
   const {
     getFieldProps,
     getFieldMeta,

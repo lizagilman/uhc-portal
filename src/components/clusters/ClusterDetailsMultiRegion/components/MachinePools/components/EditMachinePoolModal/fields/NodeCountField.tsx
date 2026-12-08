@@ -3,7 +3,7 @@ import { useField } from 'formik';
 
 import { FormGroup, NumberInput, Tooltip } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { noQuotaTooltip } from '~/common/helpers';
 import { normalizeProductID } from '~/common/normalize';
 import { normalizedProducts } from '~/common/subscriptionTypes';
@@ -29,6 +29,7 @@ const NodeCountField = ({
   cluster,
   mpAvailZones,
 }: NodeCountFieldProps) => {
+  const docLinks = useDocLinks();
   const [field, meta, helpers] = useField<number>(fieldId);
   const isMultizoneMachinePool = isMPoolAz(cluster, mpAvailZones);
 

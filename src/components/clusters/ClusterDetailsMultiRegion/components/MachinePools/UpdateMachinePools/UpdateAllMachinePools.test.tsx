@@ -4,9 +4,10 @@ import * as reactRedux from 'react-redux';
 import semver from 'semver';
 
 import docLinks from '~/common/docLinks.mjs';
+import { NEW_DOCS_CMS } from '~/queries/featureGates/featureConstants';
 import { refetchMachineOrNodePoolsQuery } from '~/queries/ClusterDetailsQueries/MachinePoolTab/useFetchMachineOrNodePools';
 import apiRequest from '~/services/apiRequest';
-import { checkAccessibility, screen, within, withState } from '~/testUtils';
+import { checkAccessibility, mockUseFeatureGate, screen, within, withState } from '~/testUtils';
 import { NodePoolUpgradePolicy } from '~/types/clusters_mgmt.v1';
 
 import { UpdateAllMachinePools } from './index';
@@ -113,6 +114,9 @@ const defaultStore = {
 // ********************* Tests ***********************
 
 describe('<UpdateAllMachinePools />', () => {
+  beforeEach(() => {
+    mockUseFeatureGate([[NEW_DOCS_CMS, false]]);
+  });
   describe('hides the update link', () => {
     it('when all machine pools are at the same version as the control plane', () => {
       const newState = {

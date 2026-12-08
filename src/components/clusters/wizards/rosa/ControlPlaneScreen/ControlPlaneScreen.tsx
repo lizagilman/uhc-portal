@@ -3,7 +3,7 @@ import { Field } from 'formik';
 
 import { Content, ContentVariants, Form, Grid, GridItem, Title } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { normalizedProducts } from '~/common/subscriptionTypes';
 import { clusterBillingModelToRelatedResource } from '~/components/clusters/common/billingModelMapper';
 import { QuotaTypes } from '~/components/clusters/common/quotaModel';
@@ -119,6 +119,7 @@ const ControlPlaneField = ({
 };
 
 const ControlPlaneScreen = () => {
+  const docLinks = useDocLinks();
   const { setFieldValue, getFieldProps, setFieldTouched } = useFormState();
 
   const quotaList = useGlobalState((state) => state.userProfile.organization.quotaList);

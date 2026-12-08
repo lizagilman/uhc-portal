@@ -7,7 +7,7 @@ import { Content, ContentVariants, GridItem, Title } from '@patternfly/react-cor
 import { useFormState } from '~/components/clusters/wizards/hooks';
 import { FieldId } from '~/components/clusters/wizards/rosa/constants';
 
-import docLinks from '../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../common/useDocLinks';
 import validators, {
   MAX_CUSTOM_OPERATOR_ROLES_PREFIX_LENGTH,
 } from '../../../../../common/validators';
@@ -15,6 +15,7 @@ import ExternalLink from '../../../../common/ExternalLink';
 import ReduxVerticalFormGroup from '../../../../common/ReduxFormComponents_deprecated/ReduxVerticalFormGroup';
 
 function CustomOperatorRoleNames({ isHypershiftSelected }) {
+  const docLinks = useDocLinks();
   const { getFieldProps, getFieldMeta } = useFormState();
   return (
     <>

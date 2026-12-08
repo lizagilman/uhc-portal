@@ -3,7 +3,7 @@ import React from 'react';
 import { Alert, AlertVariant, Content, ContentVariants, Title } from '@patternfly/react-core';
 
 import { trackEvents } from '~/common/analytics';
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import ExternalLink from '~/components/common/ExternalLink';
 import InstructionCommand from '~/components/common/InstructionCommand';
 import PopoverHintWithTitle from '~/components/common/PopoverHintWithTitle';
@@ -20,6 +20,7 @@ type OCMRoleStepProps = AccountsAndRolesDrawerStepProps & {
 };
 
 const OCMRoleStep = ({ isHypershiftSelected, ...props }: OCMRoleStepProps) => {
+  const docLinks = useDocLinks();
   const { expandable } = props;
 
   return (

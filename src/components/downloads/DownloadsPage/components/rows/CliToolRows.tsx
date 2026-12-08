@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Content } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import installLinks, { channels, tools } from '~/common/installLinks.mjs';
 import supportLinks from '~/common/supportLinks.mjs';
 import ExternalLink from '~/components/common/ExternalLink';
@@ -25,6 +25,7 @@ const CliToolRows = ({
   toolRefs,
   urls,
 }: CliToolRowsProps) => {
+  const docLinks = useDocLinks();
   const commonProps = {
     expanded,
     setExpanded,

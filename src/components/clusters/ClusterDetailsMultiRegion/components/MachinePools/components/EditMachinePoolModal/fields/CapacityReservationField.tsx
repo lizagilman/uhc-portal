@@ -13,7 +13,7 @@ import {
   SelectOption,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { isHypershiftCluster } from '~/components/clusters/common/clusterStates';
 import {
   CAPACITY_RESERVATION_MIN_VERSION as requiredVersion,
@@ -54,7 +54,11 @@ const options = [
 
 const invalidVersionOption = { label: '', value: '' };
 
-export const capacityReservationHint = (showList: boolean, showRosaLink: boolean) => (
+export const capacityReservationHint = (
+  showList: boolean,
+  showRosaLink: boolean,
+  links: { AWS_CAPACITY_RESERVATION: string; ROSA_CAPACITY_RESERVATION_OVERVIEW: string },
+) => (
   <Flex>
     <FlexItem>
       Capacity Reservations allow you to reserve compute capacity for Amazon EC2 instances. Requires
@@ -85,12 +89,12 @@ export const capacityReservationHint = (showList: boolean, showRosaLink: boolean
     ) : null}
     <FlexItem>
       To learn more about Capacity Reservations, visit{' '}
-      <ExternalLink href={docLinks.AWS_CAPACITY_RESERVATION}>AWS Documentation</ExternalLink>
+      <ExternalLink href={links.AWS_CAPACITY_RESERVATION}>AWS Documentation</ExternalLink>
     </FlexItem>
     {showRosaLink ? (
       <FlexItem>
         To learn more about configuring capacity reservations, visit{' '}
-        <ExternalLink href={docLinks.ROSA_CAPACITY_RESERVATION_OVERVIEW}>
+        <ExternalLink href={links.ROSA_CAPACITY_RESERVATION_OVERVIEW}>
           ROSA Documentation
         </ExternalLink>
       </FlexItem>
@@ -99,6 +103,7 @@ export const capacityReservationHint = (showList: boolean, showRosaLink: boolean
 );
 
 const CapacityReservationField = ({ cluster, isEdit }: CapacityReservationFieldProps) => {
+  const docLinks = useDocLinks();
   const isCapacityReservationEnabled = useFeatureGate(CAPACITY_RESERVATION_ID_FIELD);
   const capacityPreferenceField = useField(crPreferenceFieldId)[0];
   const [, , helpers] = useField(crIdFieldId);
@@ -133,7 +138,7 @@ const CapacityReservationField = ({ cluster, isEdit }: CapacityReservationFieldP
       labelHelp={
         <PopoverHint
           buttonAriaLabel="Capacity reservation information"
-          hint={capacityReservationHint(true, true)}
+          hint={capacityReservationHint(true, true, docLinks)}
         />
       }
     >

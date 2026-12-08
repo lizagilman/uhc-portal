@@ -10,7 +10,7 @@ import {
   SplitItem,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { constants } from '~/components/clusters/common/CreateOSDFormConstants';
 import { FieldId } from '~/components/clusters/wizards/common/constants';
 import { CheckboxField } from '~/components/clusters/wizards/form/CheckboxField';
@@ -23,9 +23,9 @@ type ClassicEtcdEncryptionSectionProps = {
   learnMoreLink?: string;
 };
 
-export function ClassicEtcdEncryptionSection({
-  learnMoreLink = docLinks.ROSA_SERVICE_ETCD_ENCRYPTION,
-}: ClassicEtcdEncryptionSectionProps) {
+export function ClassicEtcdEncryptionSection({ learnMoreLink }: ClassicEtcdEncryptionSectionProps) {
+  const docLinks = useDocLinks();
+  const resolvedLearnMoreLink = learnMoreLink ?? docLinks.ROSA_SERVICE_ETCD_ENCRYPTION;
   const {
     values: { [FieldId.FipsCryptography]: fipsCryptography },
   } = useFormState();
@@ -46,7 +46,9 @@ export function ClassicEtcdEncryptionSection({
               hint={
                 <>
                   {constants.enableAdditionalEtcdHint}{' '}
-                  <ExternalLink href={learnMoreLink}>Learn more about etcd encryption</ExternalLink>
+                  <ExternalLink href={resolvedLearnMoreLink}>
+                    Learn more about etcd encryption
+                  </ExternalLink>
                 </>
               }
             />

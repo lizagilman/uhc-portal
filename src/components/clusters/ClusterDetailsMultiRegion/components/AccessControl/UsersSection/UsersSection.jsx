@@ -36,7 +36,7 @@ import {
 } from '~/queries/ClusterDetailsQueries/AccessControlTab/UserQueries/useFetchUsers';
 import { useGlobalState } from '~/redux/hooks';
 
-import docLinks from '../../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../../common/useDocLinks';
 import ButtonWithTooltip from '../../../../../common/ButtonWithTooltip';
 import ErrorBox from '../../../../../common/ErrorBox';
 import ExternalLink from '../../../../../common/ExternalLink';
@@ -46,6 +46,7 @@ import AddUserDialog from './AddUserDialog';
 import canAllowAdminHelper from './UsersHelper';
 
 const UsersSection = (props) => {
+  const docLinks = useDocLinks();
   const { cluster, clusterHibernating, isReadOnly, region, isROSA, isHypershift } = props;
 
   const dispatch = useDispatch();

@@ -8,7 +8,7 @@ import {
   DescriptionListTerm,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import MarkdownParser from '~/common/MarkdownParser';
 import ExternalLink from '~/components/common/ExternalLink';
 
@@ -30,6 +30,7 @@ const LimitedSupportAlert = ({
   isOSD,
   setHasLimitedSupportAlert,
 }: LimitedSupportAlertProps) => {
+  const docLinks = useDocLinks();
   const legitReasons = React.useMemo(
     () => limitedSupportReasons?.filter((r) => !r.override?.enabled) || [],
     [limitedSupportReasons],

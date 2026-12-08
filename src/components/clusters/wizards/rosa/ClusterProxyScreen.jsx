@@ -13,7 +13,7 @@ import {
   useWizardContext,
 } from '@patternfly/react-core';
 
-import docLinks from '~/common/docLinks.mjs';
+import { useDocLinks } from '~/common/useDocLinks';
 import { stringToArray } from '~/common/helpers';
 import {
   checkNoProxyDomains,
@@ -42,6 +42,7 @@ import ReduxFileUpload from '~/components/common/ReduxFormComponents_deprecated/
 import ReduxVerticalFormGroup from '~/components/common/ReduxFormComponents_deprecated/ReduxVerticalFormGroup';
 
 function ClusterProxyScreen({ isHypershiftSelected }) {
+  const docLinks = useDocLinks();
   const {
     setFieldTouched,
     setFieldValue, // Set value of form field directly

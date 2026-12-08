@@ -50,7 +50,7 @@ import { useFeatureGate } from '~/queries/featureGates/useFetchFeatureGate';
 import { isRestrictedEnv } from '~/restrictedEnv';
 import { SubscriptionCommonFieldsStatus } from '~/types/accounts_mgmt.v1';
 
-import docLinks from '../../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../../common/useDocLinks';
 import { isAISubscriptionWithoutMetrics } from '../../../../../../common/isAssistedInstallerCluster';
 import { humanizeValueWithUnit, humanizeValueWithUnitGiB } from '../../../../../../common/units';
 import ExternalLink from '../../../../../common/ExternalLink';
@@ -78,6 +78,7 @@ function DetailsRight({
   clusterDetailsFetching,
   displayUpgradeSettingsTab,
 }) {
+  const docLinks = useDocLinks();
   const isHypershift = isHypershiftCluster(cluster);
   const isROSACluster = isROSA(cluster);
   const region = cluster?.subscription?.rh_region_id;

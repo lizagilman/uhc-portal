@@ -9,7 +9,7 @@ import { useEditSchedule } from '~/queries/ClusterDetailsQueries/ClusterSettings
 import { UpgradePolicy } from '~/types/clusters_mgmt.v1';
 import { AugmentedCluster } from '~/types/types';
 
-import docLinks from '../../../../../common/docLinks.mjs';
+import { useDocLinks } from '../../../../../common/useDocLinks';
 import ExternalLink from '../../../../common/ExternalLink';
 import { setAutomaticUpgradePolicy } from '../clusterUpgradeActions';
 
@@ -41,6 +41,7 @@ const MinorVersionUpgradeAlert = ({
   cluster,
   hasUnmetAcknowledgements,
 }: MinorVersionUpgradeAlertProps) => {
+  const docLinks = useDocLinks();
   const dispatch = useDispatch();
   const { mutateAsync: editScheduleMutate } = useEditSchedule(clusterId, isHypershift);
   const [loading, setLoading] = React.useState<boolean>(false);
