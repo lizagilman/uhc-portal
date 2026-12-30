@@ -29,10 +29,12 @@ import {
   TABBED_CLUSTER_LIST_PATH,
 } from '~/common/routing';
 import ClusterDetailsClusterOrExternalIdMR from '~/components/clusters/ClusterDetailsMultiRegion/ClusterDetailsClusterOrExternalId';
+import { SeaplaneClusterDetails } from '~/components/clusters/SeaplaneClusterDetails/SeaplaneClusterDetails';
 import {
   AUTO_CLUSTER_TRANSFER_OWNERSHIP,
   HYPERSHIFT_WIZARD_FEATURE,
   OSD_FOR_GOOGLE_CLOUD,
+  SEAPLANE_UI,
   TABBED_CLUSTERS,
 } from '~/queries/featureGates/featureConstants';
 import { useFeatureGate } from '~/queries/featureGates/useFetchFeatureGate';
@@ -90,6 +92,7 @@ const Router: React.FC<RouterProps> = ({ planType, clusterId, externalClusterId 
   const isClusterTransferOwnershipEnabled = useFeatureGate(AUTO_CLUSTER_TRANSFER_OWNERSHIP);
   const isOsdFromGoogleCloudEnabled = useFeatureGate(OSD_FOR_GOOGLE_CLOUD);
   const isTabbedClustersEnabled = useFeatureGate(TABBED_CLUSTERS);
+  const isSeaplaneUiEnabled = useFeatureGate(SEAPLANE_UI);
   const clusterListPath = isTabbedClustersEnabled ? TABBED_CLUSTER_LIST_PATH : CLUSTER_LIST_PATH;
 
   // For testing purposes, show which major features are enabled/disabled
@@ -239,6 +242,9 @@ const Router: React.FC<RouterProps> = ({ planType, clusterId, externalClusterId 
           element={<InsightsAdvisorRedirector />}
         />
         <Route path="/details/:id" element={<ClusterDetailsClusterOrExternalIdMR />} />
+        {isSeaplaneUiEnabled && (
+          <Route path="/seaplane/details/:id" element={<SeaplaneClusterDetails />} />
+        )}
         <Route path="/register" element={<RegisterCluster />} />
         <Route path="/quota/resource-limits" element={<Quota marketplace />} />
         <Route path="/quota" element={<Quota />} />
